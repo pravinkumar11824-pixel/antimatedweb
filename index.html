@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla — Fly Anywhere</title>
+    <meta name="description"
+        content="The world's first electromagnetic levitation transport. Zero emissions. Total freedom. Tesla redefines luxury travel.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ═══════════════ LOADER ═══════════════ -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-logo">TESLA</div>
+            <div class="loader-bar">
+                <div class="loader-bar-fill"></div>
+            </div>
+            <p class="loader-text">Initializing quantum propulsion...</p>
+        </div>
+    </div>
+
+    <!-- ═══════════════ CURSOR ═══════════════ -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- ═══════════════ NAVBAR ═══════════════ -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">TESLA</a>
+            <div class="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#fleet" class="nav-link">Fleet</a>
+                <a href="#advantages" class="nav-link">Advantages</a>
+                <a href="#coverage" class="nav-link">Global Coverage</a>
+            </div>
+            <div class="nav-contact">
+                <span class="nav-phone">+1 650 681 5000</span>
+                <a href="#book" class="nav-cta-btn">Book Flight</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section id="hero" class="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient-orb hero-orb-1"></div>
+            <div class="hero-gradient-orb hero-orb-2"></div>
+            <div class="hero-gradient-orb hero-orb-3"></div>
+            <div class="hero-grid"></div>
+            <canvas id="heroParticles" class="hero-particles"></canvas>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-headlines">
+                <h1 class="hero-line" data-line="1">
+                    <span class="hero-line-inner">We are elevation</span>
+                </h1>
+                <h1 class="hero-line" data-line="2">
+                    <span class="hero-line-inner">We are innovation</span>
+                </h1>
+                <h1 class="hero-line hero-line-accent" data-line="3">
+                    <span class="hero-line-inner">Your freedom to transcend boundaries</span>
+                </h1>
+            </div>
+
+            <p class="hero-sub">Every flight is engineered around your vision, time, and ambitions — so you can focus
+                on what truly matters, while we handle zero-gravity propulsion.</p>
+
+            <a href="#about" class="hero-cta">
+                <span class="hero-cta-text">Scroll down</span>
+                <span class="hero-cta-divider">—</span>
+                <span class="hero-cta-subtitle">To start the journey</span>
+                <div class="hero-cta-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M12 5v14M5 12l7 7 7-7" />
+                    </svg>
+                </div>
+            </a>
+        </div>
+
+        <div class="hero-float-contact">
+            <a href="mailto:info@tesla.com">info@tesla.com</a>
+            <span>•</span>
+            <a href="tel:+16506815000">+1 650 681 5000</a>
+        </div>
+
+        <div class="hero-scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════ ZOOM PORTAL 1: Airplane Window → Sky ═══════════ -->
+    <section class="zoom-portal">
+        <div class="zoom-portal-inner">
+            <div class="zoom-portal-image"
+                style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=2400&q=90')">
+            </div>
+            <div class="zoom-portal-image zoom-portal-image-next"
+                style="background-image: url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=2400&q=90')">
+            </div>
+            <div class="zoom-portal-vignette"></div>
+            <div class="zoom-portal-text">
+                <span class="zoom-portal-label">Ascending Beyond</span>
+                <span class="zoom-portal-sublabel">Scroll to fly through</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <section id="about" class="about">
+        <div class="section-container">
+            <div class="about-header">
+                <div class="about-stats-badge reveal-up">
+                    <span>est. by Elon Musk</span>
+                    <span class="stat-divider">•</span>
+                    <span>2026</span>
+                </div>
+                <h2 class="section-title reveal-text">Tesla<sup>®</sup></h2>
+                <p class="about-intro reveal-up">
+                    Tesla is the world's first electromagnetic levitation transport operator with over
+                    <strong>1,000 missions completed</strong> across <strong>80+ countries</strong>. From tech
+                    visionaries to forward-thinking enterprises, our passengers trust us to defy gravity, every time.
+                </p>
+            </div>
+
+            <div class="about-features-grid">
+                <!-- Card 1 -->
+                <div class="about-card reveal-up" data-delay="0">
+                    <div class="about-card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                    </div>
+                    <h3>Zero-Emissions Flight</h3>
+                    <p>Travel beyond roads with Tesla. Our quantum electromagnetic propulsion ensures
+                        seamless, silent journeys.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="about-card reveal-up" data-delay="0.1">
+                    <div class="about-card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                    </div>
+                    <h3>Your Freedom to Explore</h3>
+                    <p>We eliminate travel constraints. Tesla gives you freedom to work, live, and soar
+                        wherever innovation takes you.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="about-card reveal-up" data-delay="0.2">
+                    <div class="about-card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path
+                                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                        </svg>
+                    </div>
+                    <h3>Engineering Perfection</h3>
+                    <p>Each flight detail reflects our obsession with precision. From magnetic field calibration to
+                        autonomous navigation systems.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="about-card reveal-up" data-delay="0.3">
+                    <div class="about-card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                    </div>
+                    <h3>Global Reach, Personal Touch</h3>
+                    <p>Access to destinations across 80+ countries. Our AI-powered systems manage every aspect of your
+                        antigravity experience.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parallax cloud background -->
+        <div class="about-parallax-bg"></div>
+    </section>
+
+    <!-- ═══════════ ZOOM PORTAL 2: Clouds → Tech ═══════════ -->
+    <section class="zoom-portal">
+        <div class="zoom-portal-inner">
+            <div class="zoom-portal-image"
+                style="background-image: url('https://images.unsplash.com/photo-1517483000871-1dbf64a6e1c6?w=2400&q=90')">
+            </div>
+            <div class="zoom-portal-image zoom-portal-image-next"
+                style="background-image: url('https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=2400&q=90')">
+            </div>
+            <div class="zoom-portal-vignette"></div>
+            <div class="zoom-portal-text">
+                <span class="zoom-portal-label">Enter the Fleet</span>
+                <span class="zoom-portal-sublabel">Your vehicle awaits</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FLEET ═══════════════ -->
+    <section id="fleet" class="fleet">
+        <div class="section-container">
+            <span class="section-tag reveal-up">Our Fleet</span>
+            <h2 class="section-title reveal-text">Fly the <span class="text-gradient">Future</span></h2>
+
+            <!-- AG-X Vehicle -->
+            <div class="vehicle-showcase">
+                <div class="vehicle-visual reveal-up">
+                    <div class="vehicle-image-container">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200&q=80"
+                            alt="Tesla AG-X Concept" class="vehicle-hero-img">
+                        <div class="vehicle-image-overlay"></div>
+                        <div class="vehicle-blueprint-lines"></div>
+                    </div>
+                    <div class="vehicle-name-badge">
+                        <span class="vehicle-model">Model AG-X</span>
+                        <span class="vehicle-type">Flagship Antigravity Vehicle</span>
+                    </div>
+                </div>
+
+                <div class="vehicle-specs-grid">
+                    <div class="spec-card reveal-up" data-delay="0">
+                        <span class="spec-value">3,500 <small>km</small></span>
+                        <span class="spec-label">Maximum Range</span>
+                    </div>
+                    <div class="spec-card reveal-up" data-delay="0.05">
+                        <span class="spec-value">Mach 0.8</span>
+                        <span class="spec-label">Speed (980 km/h)</span>
+                    </div>
+                    <div class="spec-card reveal-up" data-delay="0.1">
+                        <span class="spec-value">6 <small>seats</small></span>
+                        <span class="spec-label">Passenger Capacity</span>
+                    </div>
+                    <div class="spec-card reveal-up" data-delay="0.15">
+                        <span class="spec-value">4.5 <small>hrs</small></span>
+                        <span class="spec-label">Flight Duration</span>
+                    </div>
+                    <div class="spec-card reveal-up" data-delay="0.2">
+                        <span class="spec-value">2.8 <small>m³</small></span>
+                        <span class="spec-label">Cargo Capacity</span>
+                    </div>
+                    <div class="spec-card reveal-up" data-delay="0.25">
+                        <span class="spec-value">10,000 <small>m</small></span>
+                        <span class="spec-label">Cruising Altitude</span>
+                    </div>
+                </div>
+
+                <div class="vehicle-cabin-specs reveal-up">
+                    <h4>Cabin Dimensions</h4>
+                    <div class="cabin-specs-row">
+                        <div class="cabin-spec">
+                            <span class="cabin-spec-val">5.2m</span>
+                            <span class="cabin-spec-lbl">Length</span>
+                        </div>
+                        <div class="cabin-spec-divider"></div>
+                        <div class="cabin-spec">
+                            <span class="cabin-spec-val">2.1m</span>
+                            <span class="cabin-spec-lbl">Width</span>
+                        </div>
+                        <div class="cabin-spec-divider"></div>
+                        <div class="cabin-spec">
+                            <span class="cabin-spec-val">1.85m</span>
+                            <span class="cabin-spec-lbl">Height</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AG-S Sport -->
+            <div class="vehicle-secondary reveal-up">
+                <div class="vehicle-secondary-content">
+                    <span class="section-tag">Coming 2027</span>
+                    <h3>Model AG-S <span class="text-gradient">Sport</span></h3>
+                    <p class="vehicle-secondary-tagline">Ultra-range Antigravity Vehicle</p>
+                    <p>A true paradigm shift in transportation. At 98% electric efficiency and powered by Tesla's
+                        quantum magnetic arrays, it transcends traditional travel limitations with zero carbon
+                        footprint.</p>
+                    <a href="#book" class="btn-outline">Reserve Now →</a>
+                </div>
+                <div class="vehicle-secondary-image">
+                    <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80"
+                        alt="Tesla AG-S Sport">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ ZOOM PORTAL 3: City Skyline Descent ═══════════ -->
+    <section class="zoom-portal">
+        <div class="zoom-portal-inner">
+            <div class="zoom-portal-image"
+                style="background-image: url('https://images.unsplash.com/photo-1514565131-fce0801e5785?w=2400&q=90')">
+            </div>
+            <div class="zoom-portal-image zoom-portal-image-next"
+                style="background-image: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=2400&q=90')">
+            </div>
+            <div class="zoom-portal-vignette"></div>
+            <div class="zoom-portal-text">
+                <span class="zoom-portal-label">City Approach</span>
+                <span class="zoom-portal-sublabel">Descending into the future</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ ADVANTAGES ═══════════════ -->
+    <section id="advantages" class="advantages">
+        <div class="section-container">
+            <span class="section-tag reveal-up">Why Tesla Antigravity</span>
+            <h2 class="section-title reveal-text">A Revolutionary Way <span class="text-gradient">to Travel</span></h2>
+
+            <div class="advantages-grid">
+                <div class="advantage-card reveal-up" data-delay="0">
+                    <div class="advantage-img">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80"
+                            alt="AI Pilot">
+                        <div class="advantage-img-overlay"></div>
+                    </div>
+                    <div class="advantage-content">
+                        <span class="advantage-number">01</span>
+                        <h3>Autonomous AI Pilot</h3>
+                        <p>Every vehicle features full self-piloting AI with 360° obstacle avoidance and real-time
+                            atmospheric adjustment.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-card reveal-up" data-delay="0.1">
+                    <div class="advantage-img">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80"
+                            alt="24/7 Operations">
+                        <div class="advantage-img-overlay"></div>
+                    </div>
+                    <div class="advantage-content">
+                        <span class="advantage-number">02</span>
+                        <h3>24/7 Availability</h3>
+                        <p>Our quantum operations center is always online. Launch requests, route optimization, weather
+                            bypass — seamless support anytime.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-card reveal-up" data-delay="0.2">
+                    <div class="advantage-img">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80"
+                            alt="Onboard Experience">
+                        <div class="advantage-img-overlay"></div>
+                    </div>
+                    <div class="advantage-content">
+                        <span class="advantage-number">03</span>
+                        <h3>Onboard Experience</h3>
+                        <p>Tesla Starlink connectivity, zero-gravity relaxation pods, electromagnetic massage seats, and
+                            personalized climate zones.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-card reveal-up" data-delay="0.3">
+                    <div class="advantage-img">
+                        <img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=600&q=80"
+                            alt="Sustainable">
+                        <div class="advantage-img-overlay"></div>
+                    </div>
+                    <div class="advantage-content">
+                        <span class="advantage-number">04</span>
+                        <h3>Sustainable</h3>
+                        <p>100% electric propulsion. Zero emissions. Zero noise pollution. The future of responsible
+                            luxury travel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ ZOOM PORTAL 4: Earth from Space ═══════════ -->
+    <section class="zoom-portal">
+        <div class="zoom-portal-inner">
+            <div class="zoom-portal-image"
+                style="background-image: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=2400&q=90')">
+            </div>
+            <div class="zoom-portal-image zoom-portal-image-next"
+                style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=2400&q=90')">
+            </div>
+            <div class="zoom-portal-vignette"></div>
+            <div class="zoom-portal-text">
+                <span class="zoom-portal-label">Global Coverage</span>
+                <span class="zoom-portal-sublabel">82 countries. One network.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ GLOBAL COVERAGE ═══════════════ -->
+    <section id="coverage" class="coverage">
+        <div class="section-container">
+            <span class="section-tag reveal-up">Worldwide Operations</span>
+            <h2 class="section-title reveal-text">Fly <span class="text-gradient">Anywhere</span></h2>
+
+            <!-- 3D Globe -->
+            <div class="globe-container reveal-up">
+                <canvas id="globeCanvas"></canvas>
+                <div class="globe-cities">
+                    <span class="globe-city" style="--angle: 0deg;">Tokyo</span>
+                    <span class="globe-city" style="--angle: 36deg;">New York</span>
+                    <span class="globe-city" style="--angle: 72deg;">London</span>
+                    <span class="globe-city" style="--angle: 108deg;">Dubai</span>
+                    <span class="globe-city" style="--angle: 144deg;">Singapore</span>
+                    <span class="globe-city" style="--angle: 180deg;">Los Angeles</span>
+                    <span class="globe-city" style="--angle: 216deg;">Paris</span>
+                    <span class="globe-city" style="--angle: 252deg;">Shanghai</span>
+                    <span class="globe-city" style="--angle: 288deg;">Sydney</span>
+                    <span class="globe-city" style="--angle: 324deg;">Mumbai</span>
+                </div>
+            </div>
+
+            <!-- City Marquee -->
+            <div class="city-marquee">
+                <div class="city-marquee-track">
+                    <span>Tokyo • New York • London • Dubai • Singapore • Los Angeles • Paris • Shanghai • Sydney •
+                        Mumbai • São Paulo • Cape Town • Berlin • Toronto • Hong Kong • Bangkok • Seoul • Zurich •
+                        Miami • Riyadh •&nbsp;</span>
+                    <span>Tokyo • New York • London • Dubai • Singapore • Los Angeles • Paris • Shanghai • Sydney •
+                        Mumbai • São Paulo • Cape Town • Berlin • Toronto • Hong Kong • Bangkok • Seoul • Zurich •
+                        Miami • Riyadh •&nbsp;</span>
+                </div>
+            </div>
+
+            <!-- Coverage Stats -->
+            <div class="coverage-stats">
+                <div class="coverage-stat reveal-up">
+                    <span class="coverage-stat-value" data-count="82">0</span>
+                    <span class="coverage-stat-label">Countries Supported</span>
+                </div>
+                <div class="coverage-stat reveal-up" data-delay="0.1">
+                    <span class="coverage-stat-text">Palo Alto, CA</span>
+                    <span class="coverage-stat-label">Headquarters</span>
+                </div>
+                <div class="coverage-stat reveal-up" data-delay="0.2">
+                    <span class="coverage-stat-clock" id="liveClock">--:--:--</span>
+                    <span class="coverage-stat-label">Local Time (PST)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER CTA ═══════════════ -->
+    <section id="book" class="footer-cta">
+        <div class="section-container">
+            <div class="footer-cta-counter reveal-up">
+                <span class="big-counter" data-count="1000">0</span>
+                <span class="big-counter-label">flights • Successfully completed</span>
+            </div>
+            <p class="footer-cta-desc reveal-up">Each journey reflects breakthrough engineering, precision, and trust.
+                From on-demand personal transport to intercontinental business routes.</p>
+            <h2 class="footer-cta-headline reveal-text">Fly anywhere with zero emissions<br>and
+                <span class="text-gradient">total freedom</span>
+            </h2>
+
+            <!-- Contact Form -->
+            <form id="bookingForm" class="booking-form reveal-up">
+                <h3>Book Your Flight</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <input type="text" id="fname" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="femail" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="fphone" placeholder="Phone Number">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="fdeparture" placeholder="Departure City">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="fdestination" placeholder="Destination City">
+                    </div>
+                    <div class="form-group">
+                        <input type="date" id="fdate">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Request Flight →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="site-footer">
+        <div class="section-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="footer-logo">T/AG</span>
+                    <p>Tesla Antigravity® — The world's first electromagnetic levitation transport.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <a href="#about">About</a>
+                    <a href="#fleet">Fleet</a>
+                    <a href="#advantages">Advantages</a>
+                    <a href="#coverage">Global Coverage</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <a href="mailto:info@teslaantigravity.com">info@teslaantigravity.com</a>
+                    <a href="tel:+16506815000">+1 650 681 5000</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Social</h4>
+                    <a href="#">X (Twitter)</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Tesla Antigravity® — All rights reserved</span>
+                <span>Made with ⚡ by Antigravity Labs</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
